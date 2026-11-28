@@ -88,3 +88,5 @@ Skill、构建器和网站模板采用 [MIT 许可](LICENSE)。已有角色与�
 ## 支持项目
 
 如果你喜欢 LofiBot Design，欢迎[通过微信自愿赞赏支持 LofiSu](https://github.com/LofiSu/LofiSu/blob/main/Appreciate.md)。
+
+<a href="https://github.com/LofiSu/LofiSu/blob/main/Appreciate.md"><img src="https://raw.githubusercontent.com/LofiSu/LofiSu/main/assets/wechat-appreciate.jpg" alt="支持 LofiSu 的微信自愿赞赏码" width="320"></a>

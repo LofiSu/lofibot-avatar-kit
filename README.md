@@ -88,3 +88,5 @@ If this helps you bring a character or project to life, [give the repo a star](h
 ## Support the project
 
 If you enjoy LofiBot Design, you can [support LofiSu via WeChat](https://github.com/LofiSu/LofiSu/blob/main/Appreciate.md).
+
+<a href="https://github.com/LofiSu/LofiSu/blob/main/Appreciate.md"><img src="https://raw.githubusercontent.com/LofiSu/LofiSu/main/assets/wechat-appreciate.jpg" alt="WeChat QR code for supporting LofiSu" width="320"></a>
