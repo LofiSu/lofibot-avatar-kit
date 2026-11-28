@@ -10,7 +10,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from PIL import Image, ImageSequence
+from PIL import Image, ImageChops, ImageDraw, ImageOps, ImageSequence
 
 ID = re.compile(r'[a-z0-9][a-z0-9-]*\Z')
 FRAME = re.compile(r'(\d+)([lrud]?)\Z')
@@ -127,6 +127,24 @@ def build_character(col, character, kit, size, atlases, directory):
     print(f'{character["id"]}: {len(kit["actions"])} GIFs verified', flush=True)
 
 
+def make_poster_cutout(still, destination):
+    """Remove only the flat background connected to the edge of the poster."""
+    with Image.open(still) as frame:
+        image = frame.convert('RGBA')
+    rgb = image.convert('RGB')
+    reference = Image.new('RGB', image.size, rgb.getpixel((0, 0)))
+    red, green, blue = ImageChops.difference(rgb, reference).split()
+    distance = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+    candidate = distance.point(lambda value: 255 if value <= 32 else 0)
+    # An exterior border lets the fill enter from any image edge.
+    connected = ImageOps.expand(candidate, border=1, fill=255)
+    ImageDraw.floodfill(connected, (0, 0), 128)
+    keep = connected.crop((1, 1, image.width + 1, image.height + 1))
+    keep = keep.point(lambda value: 0 if value == 128 else 255)
+    image.putalpha(ImageChops.multiply(image.getchannel('A'), keep))
+    image.save(destination)
+
+
 def preview(kit, output):
     title = escape(kit.get('title', 'Anime Avatar GIFs'))
     lang = escape(kit.get('lang', 'en'), quote=True)
@@ -140,13 +158,17 @@ def preview(kit, output):
         file = f'{identifier}-{first_action}.gif'
         still = f'poster-{identifier}.png'
         ffmpeg('-i', output/file, '-frames:v', 1, '-update', 1, output/still)
+        hero = still
+        if kit.get('poster_cutout'):
+            hero = f'hero-{identifier}.png'
+            make_poster_cutout(output/still, output/hero)
         color = char.get('color', fallback_colors[index % len(fallback_colors)])
         if not re.fullmatch(r'#[0-9a-fA-F]{6}', color):
             raise ValueError(f'invalid preview color for {identifier}')
         alternative = '下载 GIF' if chinese else 'Download GIF'
         download = f'<a download href="{file}">{alternative}</a>'
         figures.append(f'<figure style="--band:{color}"><img src="{file}" alt="{name}" data-still="{still}" data-character="{identifier}"><figcaption><strong>{name}</strong>{download}</figcaption></figure>')
-        posters.append(f'<div class="poster-cell" style="--band:{color}"><img src="{still}" alt=""><span>{name}</span></div>')
+        posters.append(f'<div class="poster-cell" style="--band:{color}"><img src="{hero}" alt=""><span>{name}</span></div>')
     template = (Path(__file__).resolve().parents[1]/'assets'/'preview.html').read_text(encoding='utf-8')
     source_url = kit.get('source_url', '')
     source_link = ''

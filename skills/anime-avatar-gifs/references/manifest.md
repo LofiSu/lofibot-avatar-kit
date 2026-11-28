@@ -33,3 +33,5 @@ The project repository includes the [400-GIF example](../../../examples/bocchi-c
 Optional preview fields include `brand`, `subtitle`, `tagline`, `credit`, and an HTTPS `source_url`. A character can supply `color` as a six-digit hex accent for the gallery. The builder extracts still posters from the first action, so the header is stationary while the GIFs play in the gallery.
 
 To link two galleries on the same site, optionally set `related_gallery` to an object with a `label` and a relative `href`. Use a directory such as `pixel/` from the root or `../` to link back from a subdirectory.
+
+Set `poster_cutout` to `true` for flat-color atlas backgrounds when you want the hero illustrations cut out. It only affects the still hero images. The animated GIFs and still playback previews retain their original backgrounds.
