@@ -46,6 +46,7 @@ jobs:
           cp examples/banners/index.html dist/banners/
           find examples/banners/assets -maxdepth 1 -name '*.png' ! -name reference.png -exec cp {} dist/banners/ \;
           test "$(find dist/banners -maxdepth 1 -name '*.png' | wc -l)" -eq 20
+      - run: cp examples/sitemap.xml dist/sitemap.xml
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
