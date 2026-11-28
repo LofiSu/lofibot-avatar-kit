@@ -1,10 +1,10 @@
 # LofiBot Design
 
-**让角色有动作，让品牌有记忆点。**
+**角色就位，世界开场。**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [在线展台](https://lofisu.github.io/lofibot-design/) · [在 GitHub 点 Star](https://github.com/LofiSu/lofibot-design)
 
-[![LofiBot Design 横幅示例，钴蓝色吉祥物置身音乐工作室](examples/banners/assets/lofi-studio.png)](https://lofisu.github.io/lofibot-design/banners/)
+[![LofiBot Design 夜间疾速横幅](examples/banners/assets/night-sprint.png)](https://lofisu.github.io/lofibot-design/banners/)
 
 一套开源 Agent Skills，用来制作 **圆润 Q 版 GIF、像素头像 GIF 和品牌横幅**。可以把自己的角色做成聊天贴纸和 Bot 状态动图，也能用自己的字标和配色，做出一组风格统一的 README 头图。
 
