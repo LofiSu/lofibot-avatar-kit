@@ -2486,9 +2486,6 @@
   "tagline": "后藤一里、伊地知虹夏、山田凉和喜多郁代的动态表情。",
   "source_url": "https://github.com/LofiSu/lofibot-design/tree/main/skills",
   "credit": "《孤独摇滚！》· 圆润 Q 版动图展台",
-  "related_gallery": {
-    "href": "pixel/",
-    "label": "切换像素版"
-  },
+  "showcase": "rounded",
   "poster_cutout": true
 }

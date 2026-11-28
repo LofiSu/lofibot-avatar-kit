@@ -150,6 +150,8 @@ def preview(kit, output):
     lang = escape(kit.get('lang', 'en'), quote=True)
     chinese = lang.startswith('zh')
     first_action = next(iter(kit['actions']))
+    showcase = kit.get('showcase')
+    spotlight = ('opening', 'practice', 'duet', 'solo', 'chorus', 'encore') if showcase else ()
     figures, posters = [], []
     fallback_colors = ('#ffb9d4', '#f9df87', '#a9cafa', '#f5aaa8')
     for index, char in enumerate(kit['characters']):
@@ -167,13 +169,24 @@ def preview(kit, output):
             raise ValueError(f'invalid preview color for {identifier}')
         alternative = '下载 GIF' if chinese else 'Download GIF'
         download = f'<a download href="{file}">{alternative}</a>'
-        figures.append(f'<figure style="--band:{color}"><img src="{file}" alt="{name}" data-still="{still}" data-character="{identifier}"><figcaption><strong>{name}</strong>{download}</figcaption></figure>')
-        posters.append(f'<div class="poster-cell" style="--band:{color}"><img src="{hero}" alt=""><span>{name}</span></div>')
+        figures.append(f'<figure style="--band:{color}"><img src="{file}" alt="{name}" loading="lazy" data-still="{still}" data-character="{identifier}"><figcaption><strong>{name}</strong>{download}</figcaption></figure>')
+        stage_image = f'<img class="stage-clip" alt="" data-stage-character="{identifier}">' if spotlight else ''
+        posters.append(f'<div class="poster-cell" style="--band:{color}"><div class="stage-image"><img src="{hero}" alt="">{stage_image}</div><span>{name}</span></div>')
     template = (Path(__file__).resolve().parents[1]/'assets'/'preview.html').read_text(encoding='utf-8')
     source_url = kit.get('source_url', '')
     source_link = ''
     if source_url.startswith('https://'):
         source_link = f'<a href="{escape(source_url, quote=True)}">{"获取 Skill" if chinese else "Get the skill"}</a>'
+    if showcase:
+        root = '../' if showcase == 'pixel' else './'
+        nav_items = [('rounded', '圆润 Q 版', root), ('pixel', '像素版', root + 'pixel/'),
+                     ('banners', 'Banner', root + 'banners/')]
+        nav = ''.join(
+            f'<a href="{href}"' + (' aria-current="page"' if key == showcase else '') + f'>{label}</a>'
+            for key, label, href in nav_items
+        ) + source_link.replace('获取 Skill', '设计 Skill')
+    else:
+        nav = f'<a href="#gallery">{"动图展台" if chinese else "GIF gallery"}</a>'
     related_link = ''
     related = kit.get('related_gallery')
     if related:
@@ -181,6 +194,16 @@ def preview(kit, output):
         if not re.fullmatch(r'(?:\.\./|[a-z0-9-]+/)', href):
             raise ValueError('related_gallery.href must be a relative parent or sibling gallery path')
         related_link = f'<a class="related" href="{href}">{escape(related["label"])}</a>'
+    stage_controls = ''
+    if spotlight:
+        cues = ''.join(f'<button type="button" data-cue="{key}" aria-pressed="false">{escape(kit["actions"][key]["label"])}</button>'
+                       for key in spotlight if key in kit['actions'])
+        if cues:
+            stage_controls = (
+                '<div class="stage-controls" hidden>'
+                '<div class="stage-cues" role="group" aria-label="演出片段">' + cues + '</div>'
+                '<button class="stage-pause" type="button">暂停预览</button></div>'
+            )
     count = len(figures) * len(kit['actions'])
     meta = (f'{len(figures)} 位角色 · {len(kit["actions"])} 种动作 · {count} GIF'
             if chinese else f'{len(figures)} characters · {len(kit["actions"])} actions · {count} GIFs')
@@ -195,7 +218,10 @@ def preview(kit, output):
         '__SUBTITLE__': escape(kit.get('subtitle', 'Animated avatars')),
         '__TAGLINE__': escape(kit.get('tagline', meta)),
         '__FOOTER__': escape(kit.get('credit', 'Built with Anime Avatar GIFs')),
-        '__SOURCE_LINK__': source_link, '__RELATED_LINK__': related_link,
+        '__NAV_LABEL__': '主导航' if chinese else 'Main navigation',
+        '__NAV__': nav if showcase else nav + related_link + source_link,
+        '__STAGE_CONTROLS__': stage_controls,
+        '__SHOWCASE__': 'class="showcase"' if showcase else '',
         '__RENDERING__': 'pixelated' if kit.get('scale', 'nearest') == 'nearest' else 'auto',
         '__ACTIONS__': json.dumps({key: {field: action[field] for field in ('label','category','loop')}
                                   for key, action in kit['actions'].items()}, ensure_ascii=False).replace('<', '\\u003c'),
