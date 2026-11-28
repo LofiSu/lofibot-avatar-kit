@@ -14,19 +14,40 @@ a{color:#f7add5;text-underline-offset:.22em}
 a:focus-visible{outline:2px solid #dbee58;outline-offset:4px}
 h1{margin:2.1rem 0 .35rem;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.05em}
 p{color:#c2c9e5;margin:0 0 1.5rem}
-figure{margin:0 0 1.25rem;border:1px solid #343c63;background:#141d40}
-img{display:block;width:100%;height:auto}
+.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:1rem;padding-bottom:2rem}
+figure{margin:0;border:1px solid #343c63;background:#141d40}
+img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+figcaption small{color:#c2c9e5;margin-left:.6rem}
 figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem 1rem}
 </style>
 <header class="wrap">
   <strong>LofiBot Design</strong>
-  <nav><a href="../">Q 版动图</a><a href="../pixel/">像素动图</a><a href="https://github.com/LofiSu/lofibot-avatar-kit/tree/main/skills/lofibot-banner">横幅 Skill</a></nav>
+  <nav><a href="../">Q 版动图</a><a href="../pixel/">像素动图</a><a href="https://github.com/LofiSu/lofibot-design/tree/main/skills/brand-banner">横幅 Skill</a></nav>
 </header>
 <main class="wrap">
   <h1>LofiBot 横幅</h1>
-  <p>三个画风，同一个钴蓝吉祥物和 LofiBot 字标。</p>
-  <figure><img src="night-sprint.png" alt="深蓝底与斜切玫红线条的动作海报"><figcaption><strong>夜间疾速</strong><a href="night-sprint.png" download>下载 PNG</a></figcaption></figure>
-  <figure><img src="lofi-studio.png" alt="奶油底的音乐工作室横幅"><figcaption><strong>音乐工作室</strong><a href="lofi-studio.png" download>下载 PNG</a></figcaption></figure>
-  <figure><img src="pixel-signal.png" alt="深蓝底的复古像素横幅"><figcaption><strong>像素信号</strong><a href="pixel-signal.png" download>下载 PNG</a></figcaption></figure>
+  <p>20 张 3:1 横幅，沿用同一个钴蓝吉祥物和 LofiBot 字标。</p>
+  <div class="collection">
+    <figure><img src="night-sprint.png" loading="eager" alt="夜间疾速，LofiBot 动作海报横幅"><figcaption><span><strong>夜间疾速</strong><small>动作海报</small></span><a href="night-sprint.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="lofi-studio.png" loading="eager" alt="音乐工作室，LofiBot 音乐日常横幅"><figcaption><span><strong>音乐工作室</strong><small>音乐日常</small></span><a href="lofi-studio.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="pixel-signal.png" loading="lazy" alt="像素信号，LofiBot 复古像素横幅"><figcaption><span><strong>像素信号</strong><small>复古像素</small></span><a href="pixel-signal.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="sunrise-rooftop.png" loading="lazy" alt="天台日出，LofiBot 城市光影横幅"><figcaption><span><strong>天台日出</strong><small>城市光影</small></span><a href="sunrise-rooftop.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="neon-rain.png" loading="lazy" alt="霓虹夜雨，LofiBot 城市光影横幅"><figcaption><span><strong>霓虹夜雨</strong><small>城市光影</small></span><a href="neon-rain.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="blue-hour-rail.png" loading="lazy" alt="蓝调列车，LofiBot 城市光影横幅"><figcaption><span><strong>蓝调列车</strong><small>城市光影</small></span><a href="blue-hour-rail.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="moonlit-skyline.png" loading="lazy" alt="月下天际线，LofiBot 城市光影横幅"><figcaption><span><strong>月下天际线</strong><small>城市光影</small></span><a href="moonlit-skyline.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="vinyl-room.png" loading="lazy" alt="黑胶听音室，LofiBot 音乐日常横幅"><figcaption><span><strong>黑胶听音室</strong><small>音乐日常</small></span><a href="vinyl-room.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="pastel-clouds.png" loading="lazy" alt="云端午后，LofiBot 音乐日常横幅"><figcaption><span><strong>云端午后</strong><small>音乐日常</small></span><a href="pastel-clouds.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="cream-portrait.png" loading="lazy" alt="奶油素描，LofiBot 平面编辑横幅"><figcaption><span><strong>奶油素描</strong><small>平面编辑</small></span><a href="cream-portrait.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="risograph.png" loading="lazy" alt="双色印刷，LofiBot 平面编辑横幅"><figcaption><span><strong>双色印刷</strong><small>平面编辑</small></span><a href="risograph.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="ink-comic.png" loading="lazy" alt="黑墨漫画，LofiBot 平面编辑横幅"><figcaption><span><strong>黑墨漫画</strong><small>平面编辑</small></span><a href="ink-comic.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="cel-racing.png" loading="lazy" alt="赛璐璐疾驰，LofiBot 动作海报横幅"><figcaption><span><strong>赛璐璐疾驰</strong><small>动作海报</small></span><a href="cel-racing.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="cosmic-headphones.png" loading="lazy" alt="宇宙耳机，LofiBot 动作海报横幅"><figcaption><span><strong>宇宙耳机</strong><small>动作海报</small></span><a href="cosmic-headphones.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="lime-waveform.png" loading="lazy" alt="荧绿声波，LofiBot 平面编辑横幅"><figcaption><span><strong>荧绿声波</strong><small>平面编辑</small></span><a href="lime-waveform.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="pixel-booth.png" loading="lazy" alt="像素调音台，LofiBot 复古像素横幅"><figcaption><span><strong>像素调音台</strong><small>复古像素</small></span><a href="pixel-booth.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="pixel-night-train.png" loading="lazy" alt="像素夜班车，LofiBot 复古像素横幅"><figcaption><span><strong>像素夜班车</strong><small>复古像素</small></span><a href="pixel-night-train.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="pixel-rain.png" loading="lazy" alt="像素雨巷，LofiBot 复古像素横幅"><figcaption><span><strong>像素雨巷</strong><small>复古像素</small></span><a href="pixel-rain.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="arcade-console.png" loading="lazy" alt="街机控制台，LofiBot 复古像素横幅"><figcaption><span><strong>街机控制台</strong><small>复古像素</small></span><a href="arcade-console.png" download>下载 PNG</a></figcaption></figure>
+    <figure><img src="winter-city.png" loading="lazy" alt="靛蓝冬夜，LofiBot 城市光影横幅"><figcaption><span><strong>靛蓝冬夜</strong><small>城市光影</small></span><a href="winter-city.png" download>下载 PNG</a></figcaption></figure>
+  </div>
 </main>
 </html>
