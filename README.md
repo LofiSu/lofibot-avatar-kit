@@ -1,34 +1,43 @@
 # LofiBot Avatar Kit
 
-An Agent Skill and offline GIF builder for designing animated avatars for any anime character or cast. Draw reusable key poses, then build reactions, performance loops and bot status animations from one manifest.
+把动漫角色画成可复用的关键帧，再批量导出头像、聊天表情和 Bot 状态 GIF。仓库包含可安装的 Agent Skill、离线构建器和可部署的动作展台。
 
-## Bocchi the Rock! demo
+**[打开《孤独摇滚！》Q 版动图展台](https://lofisu.github.io/lofibot-avatar-kit/)**
+4 个角色 × 100 种动作，共 400 个 GIF。按类别搜索动作，并排看四个人的表现，也能单独下载。
 
-**[Open the live gallery](https://lofisu.github.io/lofibot-avatar-kit/)** to browse 400 GIFs, compare the four characters, and download any animation. The previews below were rendered with the included builder.
-
-| Hitori · surprised | Nijika · performing | Ryo · thinking | Kita · cheering |
+| 后藤一里 · 吓一跳 | 伊地知虹夏 · 演奏 | 山田凉 · 思考 | 喜多郁代 · 欢呼 |
 | --- | --- | --- | --- |
-| ![Hitori startled](docs/previews/hitori-startled.gif) | ![Nijika performing](docs/previews/nijika-working.gif) | ![Ryo thinking](docs/previews/ryo-thinking.gif) | ![Kita cheering](docs/previews/ikuyo-cheer.gif) |
+| ![后藤一里受惊](docs/previews/hitori-startled.gif) | ![伊地知虹夏演奏](docs/previews/nijika-working.gif) | ![山田凉思考](docs/previews/ryo-thinking.gif) | ![喜多郁代欢呼](docs/previews/ikuyo-cheer.gif) |
 
-## Use the skill
+## 安装 Skill
 
-Copy [`anime-avatar-gifs/`](anime-avatar-gifs/) into your agent's skills directory, then invoke **$anime-avatar-gifs** with a character, visual references and the animation set you want. In Codex, a repo-local install belongs in `.agents/skills/anime-avatar-gifs/`.
+从仓库复制 [`anime-avatar-gifs/`](anime-avatar-gifs/) 到 Agent 的 skills 目录。Codex 的项目内安装示例：
 
-The skill guides illustration and pose planning. The builder takes the resulting image grids and a JSON manifest, then renders GIFs and a searchable, self-contained gallery. It supports arbitrary cast sizes, single-play reactions and loops, and pixel or smooth scaling.
+```bash
+git clone https://github.com/LofiSu/lofibot-avatar-kit.git
+mkdir -p /path/to/your/project/.agents/skills
+cp -R lofibot-avatar-kit/anime-avatar-gifs /path/to/your/project/.agents/skills/
+```
 
-## Rebuild the demo
+调用 **`$anime-avatar-gifs`**，给它角色参考、风格和动作清单。例如：
 
-Requires Python 3.9+ and FFmpeg.
+> 给这三个角色做一套圆润贴纸头像。每人 10 种 GIF，包含待机、打招呼、思考和任务完成。做一个可以切换动作的预览页。
+
+Skill 会规划角色列、关键帧行、动作节奏和输出清单。更换图集和 [JSON 配置](anime-avatar-gifs/references/manifest.md) 即可制作不同角色、人数和画风的套装。
+
+## 本地重建示例
+
+需要 Python 3.9+ 和 FFmpeg。从克隆的仓库目录运行：
 
 ```bash
 python3 -m pip install -r anime-avatar-gifs/requirements.txt
-python3 anime-avatar-gifs/scripts/build.py examples/bocchi/kit.json dist
+python3 anime-avatar-gifs/scripts/build.py examples/bocchi-chibi/kit.json dist
 ```
 
-Open `dist/index.html` locally. To supply a different cast, follow the [manifest format](anime-avatar-gifs/references/manifest.md).
+打开 `dist/index.html`。仓库也保留了[像素版示例](examples/bocchi/kit.json)，把构建命令里的清单路径换掉即可重建。
 
-## Credits
+## 素材与许可
 
-The sample is fan art based on *Bocchi the Rock!* by Aki Hamaji. Visual reference [四色乐队插画](https://www.pixiv.net/artworks/119328695) and timing reference [表情 GIF 合集](https://www.bilibili.com/opus/726412551997358104). The example includes the generated atlases and manifest so it can be rebuilt offline.
+本示例是滨路晶《孤独摇滚！》的同人展示。贴纸配色和比例参考 [Pixiv 四色乐队插画](https://www.pixiv.net/artworks/119328695)，反应节奏参考 [B 站表情 GIF 合集](https://www.bilibili.com/opus/726412551997358104)。仓库内的生成图集与配置可以离线重建。
 
-The skill, builder and gallery template are [MIT licensed](LICENSE). Rights to the original characters and referenced art remain with their respective rights holders.
+Skill、构建器和网站模板使用 [MIT 许可](LICENSE)。原作角色和参考作品的权利归各自权利人。

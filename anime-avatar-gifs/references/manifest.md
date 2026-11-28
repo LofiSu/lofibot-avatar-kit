@@ -29,3 +29,5 @@ Save the JSON manifest beside its atlases. Paths resolve from the manifest. Ever
 - The builder writes `index.html` and `<character>-<action>.gif` into the output directory. Use a fresh output directory when changing the manifest.
 
 The project repository includes the [400-GIF example](../../examples/bocchi/kit.json).
+
+Optional preview fields include `brand`, `subtitle`, `tagline`, `credit`, and an HTTPS `source_url`. A character can supply `color` as a six-digit hex accent for the gallery. The builder extracts still posters from the first action, so the header is stationary while the GIFs play in the gallery.

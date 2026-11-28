@@ -114,25 +114,46 @@ def preview(kit, output):
     lang = escape(kit.get('lang', 'en'), quote=True)
     chinese = lang.startswith('zh')
     first_action = next(iter(kit['actions']))
-    figures = []
-    for char in kit['characters']:
+    figures, posters = [], []
+    fallback_colors = ('#ffb9d4', '#f9df87', '#a9cafa', '#f5aaa8')
+    for index, char in enumerate(kit['characters']):
         identifier = char['id']
         name = escape(char['name'])
         file = f'{identifier}-{first_action}.gif'
-        download = '下载当前 GIF' if chinese else 'Download current GIF'
-        figures.append(f'<figure><img src="{file}" alt="{name}" data-character="{identifier}"><figcaption>{name}<br><a download href="{file}">{download}</a></figcaption></figure>')
+        still = f'poster-{identifier}.png'
+        ffmpeg('-i', output/file, '-frames:v', 1, '-update', 1, output/still)
+        color = char.get('color', fallback_colors[index % len(fallback_colors)])
+        if not re.fullmatch(r'#[0-9a-fA-F]{6}', color):
+            raise ValueError(f'invalid preview color for {identifier}')
+        alternative = '下载 GIF' if chinese else 'Download GIF'
+        download = f'<a download href="{file}">{alternative}</a>'
+        figures.append(f'<figure style="--band:{color}"><img src="{file}" alt="{name}" data-still="{still}" data-character="{identifier}"><figcaption><strong>{name}</strong>{download}</figcaption></figure>')
+        posters.append(f'<div class="poster-cell" style="--band:{color}"><img src="{still}" alt=""><span>{name}</span></div>')
     template = (Path(__file__).resolve().parents[1]/'assets'/'preview.html').read_text(encoding='utf-8')
+    source_url = kit.get('source_url', '')
+    source_link = ''
+    if source_url.startswith('https://'):
+        source_link = f'<a href="{escape(source_url, quote=True)}">{"获取 Skill" if chinese else "Get the skill"}</a>'
+    count = len(figures) * len(kit['actions'])
+    meta = (f'{len(figures)} 位角色 · {len(kit["actions"])} 种动作 · {count} GIF'
+            if chinese else f'{len(figures)} characters · {len(kit["actions"])} actions · {count} GIFs')
     replacements = {
         '__TITLE__': title, '__LANG__': lang, '__FIGURES__': '\n'.join(figures),
-        '__META__': f'{len(figures)} characters · {len(kit["actions"])} actions · {len(figures)*len(kit["actions"])} GIFs',
+        '__META__': meta, '__POSTER__': ''.join(posters), '__CAST_SIZE__': str(len(figures)),
         '__CATEGORY__': '动作类别' if chinese else 'Category',
         '__SEARCH__': '搜索动作' if chinese else 'Search actions',
+        '__GALLERY__': '动图展台' if chinese else 'GIF gallery',
+        '__BROWSE__': '浏览动图' if chinese else 'Browse GIFs',
+        '__BRAND__': escape(kit.get('brand', 'Avatar Kit')),
+        '__SUBTITLE__': escape(kit.get('subtitle', 'Animated avatars')),
+        '__TAGLINE__': escape(kit.get('tagline', meta)),
+        '__FOOTER__': escape(kit.get('credit', 'Built with Anime Avatar GIFs')),
+        '__SOURCE_LINK__': source_link,
         '__RENDERING__': 'pixelated' if kit.get('scale', 'nearest') == 'nearest' else 'auto',
         '__ACTIONS__': json.dumps({key: {field: action[field] for field in ('label','category','loop')}
                                   for key, action in kit['actions'].items()}, ensure_ascii=False).replace('<', '\\u003c'),
     }
-    for marker, value in replacements.items():
-        template = template.replace(marker, value)
+    template = re.sub(r'__[A-Z_]+__', lambda match: replacements[match[0]], template)
     (output/'index.html').write_text(template, encoding='utf-8')
 
 
