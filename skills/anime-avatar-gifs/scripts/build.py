@@ -145,12 +145,33 @@ def make_poster_cutout(still, destination):
     image.save(destination)
 
 
+def showcase_metadata(edition):
+    root = 'https://lofisu.github.io/lofibot-design/'
+    pixel = edition == 'pixel'
+    url = root + ('pixel/' if pixel else '')
+    style = '像素版' if pixel else '圆润 Q 版'
+    title = f'孤独摇滚！{style} GIF | LofiBot Design'
+    description = f'浏览和下载 400 张《孤独摇滚！》{style}动图。四位结束乐队角色、100 种动作与六组可切换的演出预览。'
+    tags = {
+        'name': {'description': description, 'twitter:card': 'summary_large_image'},
+        'property': {'og:type': 'website', 'og:site_name': 'LofiBot Design',
+                     'og:title': title, 'og:description': description, 'og:url': url,
+                     'og:image': root + 'banners/lofi-studio.png',
+                     'og:image:alt': 'LofiBot 吉祥物与音乐工作室横幅'},
+    }
+    metadata = [f'<link rel="canonical" href="{url}">']
+    metadata.extend(f'<meta {attribute}="{key}" content="{escape(value, quote=True)}">'
+                    for attribute, fields in tags.items() for key, value in fields.items())
+    return escape(title), '\n'.join(metadata)
+
+
 def preview(kit, output):
     title = escape(kit.get('title', 'Anime Avatar GIFs'))
     lang = escape(kit.get('lang', 'en'), quote=True)
     chinese = lang.startswith('zh')
     first_action = next(iter(kit['actions']))
     showcase = kit.get('showcase')
+    page_title, metadata = showcase_metadata(showcase) if showcase else (title, '')
     spotlight = ('opening', 'practice', 'duet', 'solo', 'chorus', 'encore') if showcase else ()
     figures, posters = [], []
     fallback_colors = ('#ffb9d4', '#f9df87', '#a9cafa', '#f5aaa8')
@@ -208,7 +229,7 @@ def preview(kit, output):
     meta = (f'{len(figures)} 位角色 · {len(kit["actions"])} 种动作 · {count} GIF'
             if chinese else f'{len(figures)} characters · {len(kit["actions"])} actions · {count} GIFs')
     replacements = {
-        '__TITLE__': title, '__LANG__': lang, '__FIGURES__': '\n'.join(figures),
+        '__TITLE__': title, '__PAGE_TITLE__': page_title, '__METADATA__': metadata, '__LANG__': lang, '__FIGURES__': '\n'.join(figures),
         '__META__': meta, '__POSTER__': ''.join(posters), '__CAST_SIZE__': str(len(figures)),
         '__CATEGORY__': '动作类别' if chinese else 'Category',
         '__SEARCH__': '搜索动作' if chinese else 'Search actions',
