@@ -28,6 +28,18 @@ jobs:
           test "$(find dist/pixel -maxdepth 1 -name '*.gif' | wc -l)" -eq 400
           test -f dist/index.html
           test -f dist/pixel/index.html
+      - name: Check opaque gallery frames
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageSequence
+
+          for path in Path('dist').rglob('*.gif'):
+              with Image.open(path) as gif:
+                  for index, frame in enumerate(ImageSequence.Iterator(gif)):
+                      if frame.convert('RGBA').getchannel('A').getextrema() != (255, 255):
+                          raise SystemExit(f'Unexpected transparent pixels: {path}, frame {index}')
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -70,7 +70,11 @@ def build_character(col, character, kit, size, atlases, directory):
             for row in range(rows):
                 left, right = round(col * width / columns), round((col + 1) * width / columns)
                 top, bottom = round(row * height / rows), round((row + 1) * height / rows)
-                crop = f'crop={right-left-4}:{bottom-top-4}:{left+2}:{top+2}:exact=1'
+                width_px, height_px = right-left-4, bottom-top-4
+                # Fractional atlas cells can differ by a pixel after rounding.
+                if abs(width_px - height_px) <= 1:
+                    width_px = height_px = min(width_px, height_px)
+                crop = f'crop={width_px}:{height_px}:{left+2}:{top+2}:exact=1'
                 filters = f'{crop},scale={size}:{size}:force_original_aspect_ratio=decrease:flags={scaling}'
                 # Transparent padding also keeps non-square cells from stretching.
                 filters = f'format=rgba,{filters},pad={size}:{size}:(ow-iw)/2:(oh-ih)/2:color=black@0'
@@ -92,17 +96,31 @@ def build_character(col, character, kit, size, atlases, directory):
             filters = f'pad={padded}:{padded}:{margin+dx}:{margin+dy}:0x{color},crop={size}:{size}:{margin}:{margin}'
             ffmpeg('-i', original, '-vf', filters, '-frames:v', 1, '-update', 1, temp/f'{tag}.png')
 
+        opaque_frames = set()
+        for tag in tags:
+            with Image.open(temp/f'{tag}.png') as image:
+                if image.convert('RGBA').getchannel('A').getextrema() == (255, 255):
+                    opaque_frames.add(tag)
+
         for key, action in kit['actions'].items():
             frames = action['frames']
+            opaque = all(str(frame) in opaque_frames for frame, _ in frames)
             manifest = temp/'frames.txt'
             manifest.write_text(''.join(f"file '{frame}.png'\nduration {duration:.3f}\n" for frame, duration in frames) + f"file '{frames[-1][0]}.png'\n")
             file = directory/f'{character["id"]}-{key}.gif'
-            filters = ('fps=20,split[p][v];[p]palettegen=reserve_transparent=1[pal];'
+            filters = (f'fps=20,split[p][v];[p]palettegen=reserve_transparent={int(not opaque)}[pal];'
                        '[v][pal]paletteuse=dither=none:alpha_threshold=128')
+            # Transparent sequences need complete frames rather than GIF delta masks.
+            gif_flags = () if opaque else ('-gifflags', 0)
             ffmpeg('-f', 'concat', '-safe', 0, '-i', manifest, '-filter_complex', filters,
-                   '-loop', 0 if action['loop'] else -1, file)
+                   *gif_flags, '-loop', 0 if action['loop'] else -1, file)
             with Image.open(file) as image:
-                poses = {frame.convert('RGBA').tobytes() for frame in ImageSequence.Iterator(image)}
+                poses = set()
+                for frame in ImageSequence.Iterator(image):
+                    rgba = frame.convert('RGBA')
+                    if opaque and rgba.getchannel('A').getextrema() != (255, 255):
+                        raise ValueError(f'Unexpected transparent pixels in opaque GIF: {file.name}')
+                    poses.add(rgba.tobytes())
                 expected_loop = 0 if action['loop'] else None
                 if image.size != (size, size) or len(poses) < 2 or image.info.get('loop') != expected_loop:
                     raise ValueError(f'GIF verification failed: {file.name}')
