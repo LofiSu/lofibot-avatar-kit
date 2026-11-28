@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Build GIFs and a portable preview from a character kit manifest."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from html import escape
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+from PIL import Image, ImageSequence
+
+ID = re.compile(r'[a-z0-9][a-z0-9-]*\Z')
+FRAME = re.compile(r'(\d+)([lrud]?)\Z')
+FFMPEG = ['ffmpeg', '-v', 'error', '-y', '-filter_threads', '1', '-filter_complex_threads', '1']
+OFFSETS = {'l': (-1, 0), 'r': (1, 0), 'u': (0, -1), 'd': (0, 1)}
+
+
+def ffmpeg(*args):
+    subprocess.run([*FFMPEG, *map(str, args)], check=True)
+
+
+def read_kit(path):
+    kit = json.loads(path.read_text(encoding='utf-8'))
+    size = kit.get('size', 192)
+    if type(size) is not int or not 32 <= size <= 1024:
+        raise ValueError('size must be an integer from 32 to 1024')
+    if kit.get('scale', 'nearest') not in {'nearest', 'smooth'}:
+        raise ValueError('scale must be nearest or smooth')
+    characters = kit['characters']
+    ids = [character['id'] for character in characters]
+    if not ids or len(ids) != len(set(ids)) or not all(ID.fullmatch(key) for key in ids):
+        raise ValueError('character IDs must be unique lowercase letters, digits or hyphens')
+    atlases = []
+    frame_count = 0
+    for atlas in kit['atlases']:
+        rows = atlas['rows']
+        source = path.parent / atlas['file']
+        with Image.open(source) as image:
+            width, height = image.size
+        if type(rows) is not int or rows < 1 or min(width // len(ids), height // rows) < 16:
+            raise ValueError(f'invalid atlas dimensions or row count: {source}')
+        atlases.append((source, width, height, rows))
+        frame_count += rows
+    actions = kit['actions']
+    if not actions:
+        raise ValueError('at least one action is required')
+    for key, action in actions.items():
+        if not ID.fullmatch(key) or type(action['loop']) is not bool:
+            raise ValueError(f'invalid action ID or loop setting: {key}')
+        frames = action['frames']
+        if len({str(frame) for frame, _ in frames}) < 2:
+            raise ValueError(f'{key} must use at least two distinct frame references')
+        for frame, duration in frames:
+            match = FRAME.fullmatch(str(frame))
+            if not match or int(match[1]) >= frame_count or not .1 <= duration <= 10:
+                raise ValueError(f'invalid frame reference or duration in {key}: {frame}, {duration}')
+    return kit, size, atlases
+
+
+def build_character(col, character, kit, size, atlases, directory):
+    columns = len(kit['characters'])
+    scaling = 'neighbor' if kit.get('scale', 'nearest') == 'nearest' else 'lanczos'
+    with TemporaryDirectory() as temp:
+        temp = Path(temp)
+        index = 0
+        for source, width, height, rows in atlases:
+            for row in range(rows):
+                left, right = round(col * width / columns), round((col + 1) * width / columns)
+                top, bottom = round(row * height / rows), round((row + 1) * height / rows)
+                crop = f'crop={right-left-4}:{bottom-top-4}:{left+2}:{top+2}:exact=1'
+                filters = f'{crop},scale={size}:{size}:force_original_aspect_ratio=decrease:flags={scaling}'
+                # Transparent padding also keeps non-square cells from stretching.
+                filters = f'format=rgba,{filters},pad={size}:{size}:(ow-iw)/2:(oh-ih)/2:color=black@0'
+                ffmpeg('-i', source, '-vf', filters, '-frames:v', 1, '-update', 1, temp/f'{index}.png')
+                index += 1
+
+        tags = {str(frame) for action in kit['actions'].values() for frame, _ in action['frames']}
+        shift = max(1, round(size * .035))
+        margin = shift + 1
+        for tag in sorted(tags):
+            match = FRAME.fullmatch(tag)
+            if not match[2]:
+                continue
+            original = temp/f'{match[1]}.png'
+            with Image.open(original) as image:
+                color = ''.join(f'{value:02x}' for value in image.convert('RGBA').getpixel((2, 2)))
+            dx, dy = (direction * shift for direction in OFFSETS[match[2]])
+            padded = size + margin * 2
+            filters = f'pad={padded}:{padded}:{margin+dx}:{margin+dy}:0x{color},crop={size}:{size}:{margin}:{margin}'
+            ffmpeg('-i', original, '-vf', filters, '-frames:v', 1, '-update', 1, temp/f'{tag}.png')
+
+        for key, action in kit['actions'].items():
+            frames = action['frames']
+            manifest = temp/'frames.txt'
+            manifest.write_text(''.join(f"file '{frame}.png'\nduration {duration:.3f}\n" for frame, duration in frames) + f"file '{frames[-1][0]}.png'\n")
+            file = directory/f'{character["id"]}-{key}.gif'
+            filters = ('fps=20,split[p][v];[p]palettegen=reserve_transparent=1[pal];'
+                       '[v][pal]paletteuse=dither=none:alpha_threshold=128')
+            ffmpeg('-f', 'concat', '-safe', 0, '-i', manifest, '-filter_complex', filters,
+                   '-loop', 0 if action['loop'] else -1, file)
+            with Image.open(file) as image:
+                poses = {frame.convert('RGBA').tobytes() for frame in ImageSequence.Iterator(image)}
+                expected_loop = 0 if action['loop'] else None
+                if image.size != (size, size) or len(poses) < 2 or image.info.get('loop') != expected_loop:
+                    raise ValueError(f'GIF verification failed: {file.name}')
+    print(f'{character["id"]}: {len(kit["actions"])} GIFs verified', flush=True)
+
+
+def preview(kit, output):
+    title = escape(kit.get('title', 'Anime Avatar GIFs'))
+    lang = escape(kit.get('lang', 'en'), quote=True)
+    chinese = lang.startswith('zh')
+    first_action = next(iter(kit['actions']))
+    figures = []
+    for char in kit['characters']:
+        identifier = char['id']
+        name = escape(char['name'])
+        file = f'{identifier}-{first_action}.gif'
+        download = '下载当前 GIF' if chinese else 'Download current GIF'
+        figures.append(f'<figure><img src="{file}" alt="{name}" data-character="{identifier}"><figcaption>{name}<br><a download href="{file}">{download}</a></figcaption></figure>')
+    template = (Path(__file__).resolve().parents[1]/'assets'/'preview.html').read_text(encoding='utf-8')
+    replacements = {
+        '__TITLE__': title, '__LANG__': lang, '__FIGURES__': '\n'.join(figures),
+        '__META__': f'{len(figures)} characters · {len(kit["actions"])} actions · {len(figures)*len(kit["actions"])} GIFs',
+        '__CATEGORY__': '动作类别' if chinese else 'Category',
+        '__SEARCH__': '搜索动作' if chinese else 'Search actions',
+        '__RENDERING__': 'pixelated' if kit.get('scale', 'nearest') == 'nearest' else 'auto',
+        '__ACTIONS__': json.dumps({key: {field: action[field] for field in ('label','category','loop')}
+                                  for key, action in kit['actions'].items()}, ensure_ascii=False).replace('<', '\\u003c'),
+    }
+    for marker, value in replacements.items():
+        template = template.replace(marker, value)
+    (output/'index.html').write_text(template, encoding='utf-8')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('manifest', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--jobs', type=int, default=4)
+    args = parser.parse_args()
+    if shutil.which('ffmpeg') is None:
+        parser.error('ffmpeg must be installed and on PATH')
+    if args.jobs < 1:
+        parser.error('--jobs must be positive')
+    kit, size, atlases = read_kit(args.manifest.resolve())
+    args.output.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        results = [pool.submit(build_character, col, character, kit, size, atlases, args.output)
+                   for col, character in enumerate(kit['characters'])]
+        for result in results:
+            result.result()
+    preview(kit, args.output)
+
+
+if __name__ == '__main__':
+    main()

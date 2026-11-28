@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="__LANG__">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101735;color:#fbf4f8;font:1rem/1.5 system-ui,sans-serif}main{width:min(68rem,calc(100% - 2rem));margin:2.5rem auto}h1{margin:0 0 .35rem;font-size:clamp(1.65rem,4vw,2.6rem)}.meta{color:#b7c7e8;margin:0 0 1.3rem}.filters,.controls{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}button,select,input{border:1px solid #53669a;border-radius:.5rem;background:#192750;color:inherit;font:inherit;padding:.45rem .75rem}button{cursor:pointer}button[aria-pressed=true]{background:#d9ed75;color:#101735;border-color:#d9ed75}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #ffa6d2;outline-offset:3px}label{display:grid;gap:.22rem;color:#b7c7e8}.avatars{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}figure{margin:0;background:#192750;border-radius:.55rem;overflow:hidden}figure img{display:block;width:100%;aspect-ratio:1;image-rendering:__RENDERING__}figcaption{padding:.6rem .7rem}a{display:inline-block;color:#ffa6d2}small{color:#b7c7e8}@media(max-width:680px){.avatars{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main>
+<h1>__TITLE__</h1>
+<p class="meta">__META__</p>
+<div class="filters">
+<label>__CATEGORY__ <select id="group"></select></label>
+<label>__SEARCH__ <input id="search" type="search"></label>
+</div>
+<div class="controls" id="actions" role="group" aria-label="__CATEGORY__"></div>
+<p id="status" aria-live="polite"></p>
+<div class="avatars">
+__FIGURES__
+</div>
+</main>
+<script>
+const actions=__ACTIONS__;
+const group=document.querySelector('#group'), search=document.querySelector('#search');
+const panel=document.querySelector('#actions'), status=document.querySelector('#status');
+const portraits=[...document.querySelectorAll('img[data-character]')];
+let active=Object.keys(actions)[0], play=0;
+const zh=document.documentElement.lang.startsWith('zh');
+const modeText=item=>item.loop?(zh?'循环播放':'Looping'):(zh?'播放一次':'Play once');
+for(const name of new Set(Object.values(actions).map(item=>item.category))) group.add(new Option(name,name));
+group.add(new Option(zh?'全部类别':'All categories','*'));
+function render(){
+  const query=search.value.trim().toLowerCase();
+  const entries=Object.entries(actions).filter(([key,item])=>
+    (group.value==='*'||item.category===group.value) &&
+    (key.includes(query)||item.label.includes(query)||item.category.includes(query)));
+  panel.replaceChildren();
+  for(const [key,item] of entries){
+    const button=document.createElement('button');
+    button.textContent=item.label;
+    button.setAttribute('aria-pressed',String(key===active));
+    button.addEventListener('click',()=>choose(key,button));
+    panel.append(button);
+  }
+  status.textContent=entries.length ? actions[active].label+' · '+modeText(actions[active]) : (zh?'没有匹配的动作':'No matching actions');
+}
+function choose(key,button){
+  active=key;
+  play+=1;
+  for(const portrait of portraits){
+    const file=portrait.dataset.character+'-'+key+'.gif';
+    portrait.src=file+(actions[key].loop?'':'?play='+play);
+    portrait.closest('figure').querySelector('a').href=file;
+  }
+  for(const item of panel.querySelectorAll('button')) item.setAttribute('aria-pressed',String(item===button));
+  status.textContent=actions[key].label+' · '+modeText(actions[key]);
+}
+group.addEventListener('change',render);
+search.addEventListener('input',()=>{
+ if(search.value.trim()) group.value='*';
+ render();
+});
+render();
+</script>
+</html>
