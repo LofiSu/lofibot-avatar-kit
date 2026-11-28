@@ -145,23 +145,34 @@ def make_poster_cutout(still, destination):
     image.save(destination)
 
 
-def showcase_metadata(edition):
+def showcase_metadata(edition, characters, actions, scenes):
     root = 'https://lofisu.github.io/lofibot-design/'
     pixel = edition == 'pixel'
     url = root + ('pixel/' if pixel else '')
     style = '像素版' if pixel else '圆润 Q 版'
     title = f'孤独摇滚！{style} GIF | LofiBot Design'
-    description = f'浏览和下载 400 张《孤独摇滚！》{style}动图。四位结束乐队角色、100 种动作与六组可切换的演出预览。'
+    description = (f'浏览和下载 {characters * actions} 张《孤独摇滚！》{style}动图。'
+                   f'{characters} 位角色、{actions} 种动作与 {scenes} 组演出预览。')
+    image = root + 'banners/night-sprint.png'
     tags = {
-        'name': {'description': description, 'twitter:card': 'summary_large_image'},
+        'name': {'description': description, 'twitter:card': 'summary_large_image',
+                 'twitter:title': title, 'twitter:description': description,
+                 'twitter:image': image, 'twitter:image:alt': 'LofiBot 夜间疾速横幅'},
         'property': {'og:type': 'website', 'og:site_name': 'LofiBot Design',
                      'og:title': title, 'og:description': description, 'og:url': url,
-                     'og:image': root + 'banners/lofi-studio.png',
-                     'og:image:alt': 'LofiBot 吉祥物与音乐工作室横幅'},
+                     'og:image': image, 'og:locale': 'zh_CN', 'og:image:alt': 'LofiBot 夜间疾速横幅'},
     }
     metadata = [f'<link rel="canonical" href="{url}">']
     metadata.extend(f'<meta {attribute}="{key}" content="{escape(value, quote=True)}">'
                     for attribute, fields in tags.items() for key, value in fields.items())
+    structured = {'@context': 'https://schema.org', '@type': 'CollectionPage',
+                  'url': url, 'name': title, 'description': description, 'inLanguage': 'zh-CN',
+                  'isPartOf': {'@type': 'WebSite', 'name': 'LofiBot Design', 'url': root},
+                  'about': {'@type': 'SoftwareSourceCode', 'name': 'LofiBot Design',
+                            'codeRepository': 'https://github.com/LofiSu/lofibot-design',
+                            'license': 'https://spdx.org/licenses/MIT.html'}}
+    metadata.append('<script type="application/ld+json">' +
+                    json.dumps(structured, ensure_ascii=False) + '</script>')
     return escape(title), '\n'.join(metadata)
 
 
@@ -171,8 +182,13 @@ def preview(kit, output):
     chinese = lang.startswith('zh')
     first_action = next(iter(kit['actions']))
     showcase = kit.get('showcase')
-    page_title, metadata = showcase_metadata(showcase) if showcase else (title, '')
-    spotlight = ('opening', 'practice', 'duet', 'solo', 'chorus', 'encore') if showcase else ()
+    spotlight = tuple(key for key in ('opening', 'practice', 'duet', 'solo', 'chorus', 'encore')
+                      if showcase and key in kit['actions'])
+    page_title, metadata = (showcase_metadata(showcase, len(kit['characters']), len(kit['actions']), len(spotlight))
+                            if showcase else (title, ''))
+    project = ''
+    if showcase:
+        project = (Path(__file__).resolve().parents[1]/'assets'/'showcase-project.html').read_text(encoding='utf-8')
     figures, posters = [], []
     fallback_colors = ('#ffb9d4', '#f9df87', '#a9cafa', '#f5aaa8')
     for index, char in enumerate(kit['characters']):
@@ -218,7 +234,7 @@ def preview(kit, output):
     stage_controls = ''
     if spotlight:
         cues = ''.join(f'<button type="button" data-cue="{key}" aria-pressed="false">{escape(kit["actions"][key]["label"])}</button>'
-                       for key in spotlight if key in kit['actions'])
+                       for key in spotlight)
         if cues:
             stage_controls = (
                 '<div class="stage-controls" hidden>'
@@ -241,7 +257,7 @@ def preview(kit, output):
         '__FOOTER__': escape(kit.get('credit', 'Built with Anime Avatar GIFs')),
         '__NAV_LABEL__': '主导航' if chinese else 'Main navigation',
         '__NAV__': nav if showcase else nav + related_link + source_link,
-        '__STAGE_CONTROLS__': stage_controls,
+        '__STAGE_CONTROLS__': stage_controls, '__PROJECT__': project,
         '__SHOWCASE__': 'class="showcase"' if showcase else '',
         '__RENDERING__': 'pixelated' if kit.get('scale', 'nearest') == 'nearest' else 'auto',
         '__ACTIONS__': json.dumps({key: {field: action[field] for field in ('label','category','loop')}
