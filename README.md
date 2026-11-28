@@ -2,12 +2,25 @@
 
 把动漫角色画成可复用的关键帧，再批量导出头像、聊天表情和 Bot 状态 GIF。仓库包含可安装的 Agent Skill、离线构建器和可部署的动作展台。
 
-**[打开《孤独摇滚！》Q 版动图展台](https://lofisu.github.io/lofibot-avatar-kit/)**
-4 个角色 × 100 种动作，共 400 个 GIF。按类别搜索动作，并排看四个人的表现，也能单独下载。
+## 两套《孤独摇滚！》示例
+
+每套都有 4 位角色、100 种动作，共 400 个 GIF。在线展台支持互相切换、搜索动作、并排预览和单张下载。
+
+### 圆润 Q 版贴纸
+
+圆脸、单色线稿和白边贴纸轮廓。[在线演示](https://lofisu.github.io/lofibot-avatar-kit/) · [图集与配置](examples/bocchi-chibi/)
 
 | 后藤一里 · 吓一跳 | 伊地知虹夏 · 演奏 | 山田凉 · 思考 | 喜多郁代 · 欢呼 |
 | --- | --- | --- | --- |
-| ![后藤一里受惊](docs/previews/hitori-startled.gif) | ![伊地知虹夏演奏](docs/previews/nijika-working.gif) | ![山田凉思考](docs/previews/ryo-thinking.gif) | ![喜多郁代欢呼](docs/previews/ikuyo-cheer.gif) |
+| ![Q 版一里受惊](docs/previews/hitori-startled.gif) | ![Q 版虹夏演奏](docs/previews/nijika-working.gif) | ![Q 版凉思考](docs/previews/ryo-thinking.gif) | ![Q 版喜多欢呼](docs/previews/ikuyo-cheer.gif) |
+
+### 像素版
+
+块状像素、有限色板和清晰的游戏头像轮廓。[在线演示](https://lofisu.github.io/lofibot-avatar-kit/pixel/) · [图集与配置](examples/bocchi/)
+
+| 后藤一里 · 吓一跳 | 伊地知虹夏 · 演奏 | 山田凉 · 思考 | 喜多郁代 · 欢呼 |
+| --- | --- | --- | --- |
+| ![像素一里受惊](docs/previews/pixel/hitori-startled.gif) | ![像素虹夏演奏](docs/previews/pixel/nijika-working.gif) | ![像素凉思考](docs/previews/pixel/ryo-thinking.gif) | ![像素喜多欢呼](docs/previews/pixel/ikuyo-cheer.gif) |
 
 ## 安装 Skill
 
@@ -31,10 +44,14 @@ Skill 会规划角色列、关键帧行、动作节奏和输出清单。更换�
 
 ```bash
 python3 -m pip install -r anime-avatar-gifs/requirements.txt
+# 圆润 Q 版
 python3 anime-avatar-gifs/scripts/build.py examples/bocchi-chibi/kit.json dist
+
+# 像素版
+python3 anime-avatar-gifs/scripts/build.py examples/bocchi/kit.json dist/pixel
 ```
 
-打开 `dist/index.html`。仓库也保留了[像素版示例](examples/bocchi/kit.json)，把构建命令里的清单路径换掉即可重建。
+打开 `dist/index.html` 进入 Q 版，或打开 `dist/pixel/index.html` 进入像素版。两套都构建后可从展台导航直接切换。
 
 ## 素材与许可
 

@@ -22,7 +22,12 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python -m pip install -r anime-avatar-gifs/requirements.txt
       - run: python anime-avatar-gifs/scripts/build.py examples/bocchi-chibi/kit.json dist
-      - run: test "$(find dist -name '*.gif' | wc -l)" -eq 400
+      - run: python anime-avatar-gifs/scripts/build.py examples/bocchi/kit.json dist/pixel
+      - run: |
+          test "$(find dist -maxdepth 1 -name '*.gif' | wc -l)" -eq 400
+          test "$(find dist/pixel -maxdepth 1 -name '*.gif' | wc -l)" -eq 400
+          test -f dist/index.html
+          test -f dist/pixel/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

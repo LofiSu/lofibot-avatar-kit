@@ -134,6 +134,13 @@ def preview(kit, output):
     source_link = ''
     if source_url.startswith('https://'):
         source_link = f'<a href="{escape(source_url, quote=True)}">{"获取 Skill" if chinese else "Get the skill"}</a>'
+    related_link = ''
+    related = kit.get('related_gallery')
+    if related:
+        href = related['href']
+        if not re.fullmatch(r'(?:\.\./|[a-z0-9-]+/)', href):
+            raise ValueError('related_gallery.href must be a relative parent or sibling gallery path')
+        related_link = f'<a class="related" href="{href}">{escape(related["label"])}</a>'
     count = len(figures) * len(kit['actions'])
     meta = (f'{len(figures)} 位角色 · {len(kit["actions"])} 种动作 · {count} GIF'
             if chinese else f'{len(figures)} characters · {len(kit["actions"])} actions · {count} GIFs')
@@ -148,7 +155,7 @@ def preview(kit, output):
         '__SUBTITLE__': escape(kit.get('subtitle', 'Animated avatars')),
         '__TAGLINE__': escape(kit.get('tagline', meta)),
         '__FOOTER__': escape(kit.get('credit', 'Built with Anime Avatar GIFs')),
-        '__SOURCE_LINK__': source_link,
+        '__SOURCE_LINK__': source_link, '__RELATED_LINK__': related_link,
         '__RENDERING__': 'pixelated' if kit.get('scale', 'nearest') == 'nearest' else 'auto',
         '__ACTIONS__': json.dumps({key: {field: action[field] for field in ('label','category','loop')}
                                   for key, action in kit['actions'].items()}, ensure_ascii=False).replace('<', '\\u003c'),

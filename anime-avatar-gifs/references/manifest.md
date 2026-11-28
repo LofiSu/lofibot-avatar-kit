@@ -31,3 +31,5 @@ Save the JSON manifest beside its atlases. Paths resolve from the manifest. Ever
 The project repository includes the [400-GIF example](../../examples/bocchi/kit.json).
 
 Optional preview fields include `brand`, `subtitle`, `tagline`, `credit`, and an HTTPS `source_url`. A character can supply `color` as a six-digit hex accent for the gallery. The builder extracts still posters from the first action, so the header is stationary while the GIFs play in the gallery.
+
+To link two galleries on the same site, optionally set `related_gallery` to an object with a `label` and a relative `href`. Use a directory such as `pixel/` from the root or `../` to link back from a subdirectory.

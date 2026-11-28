@@ -2485,5 +2485,9 @@
   "brand": "LofiBot Avatar Kit",
   "tagline": "四个人的排练、演出和小表情，做成可以下载的 GIF。",
   "source_url": "https://github.com/LofiSu/lofibot-avatar-kit/tree/main/anime-avatar-gifs",
-  "credit": "《孤独摇滚！》同人展示 · 角色原作：滨路晶"
+  "credit": "《孤独摇滚！》同人展示 · 角色原作：滨路晶",
+  "related_gallery": {
+    "href": "pixel/",
+    "label": "切换像素版"
+  }
 }
