@@ -9,7 +9,12 @@
 body{margin:0}
 .wrap{width:min(1080px,calc(100% - 36px));margin-inline:auto}
 header{border-bottom:1px solid #343c63;display:flex;flex-wrap:wrap;justify-content:space-between;padding:.9rem 0;gap:.8rem}
-nav{display:flex;flex-wrap:wrap;gap:1rem}
+nav{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.84rem;font-weight:700}
+nav a{color:inherit;text-decoration:none;padding:.48rem .74rem;border-radius:999px;white-space:nowrap;transition:background-color .2s,color .2s}
+nav a:hover{background:#263057}
+nav a[aria-current="page"]{background:#f7add5;color:#18152b}
+@media(max-width:420px){nav a{padding-inline:.47rem;font-size:.79rem}}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}
 a{color:#f7add5;text-underline-offset:.22em}
 a:focus-visible{outline:2px solid #dbee58;outline-offset:4px}
 h1{margin:2.1rem 0 .35rem;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.05em}
@@ -22,7 +27,7 @@ figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-
 </style>
 <header class="wrap">
   <strong>LofiBot Design</strong>
-  <nav><a href="../">《孤独摇滚！》Q 版</a><a href="../pixel/">《孤独摇滚！》像素版</a><a href="https://github.com/LofiSu/lofibot-design/tree/main/skills/brand-banner">横幅 Skill</a></nav>
+  <nav aria-label="主导航"><a href="../">圆润 Q 版</a><a href="../pixel/">像素版</a><a href="./" aria-current="page">Banner</a><a href="https://github.com/LofiSu/lofibot-design/tree/main/skills">设计 Skill</a></nav>
 </header>
 <main class="wrap">
   <h1>LofiBot 横幅</h1>

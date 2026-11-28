@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="__LANG__">
+<html lang="__LANG__" __SHOWCASE__>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
@@ -28,7 +28,9 @@ html[lang^="zh"] h1 { font-size:clamp(2.4rem,4.2vw,4.2rem) }
 .cta:hover { background:#57364a }
 .poster { min-width:0; align-self:stretch; display:grid; grid-template-columns:repeat(__CAST_SIZE__,minmax(0,1fr)); transform:skewX(-8deg); margin:0 0 0 12px }
 .poster-cell { display:grid; place-items:center; align-content:center; overflow:hidden; background-color:var(--band); background-image:radial-gradient(#fff5 1.5px, transparent 2px); background-size:13px 13px }
-.poster-cell img { width:88%; max-width:230px; transform:skewX(8deg); image-rendering:__RENDERING__ }
+.stage { min-width:0; align-self:stretch; display:grid }
+.stage-image { width:88%; max-width:230px; transform:skewX(8deg) }
+.poster-cell img { display:block; width:100%; image-rendering:__RENDERING__ }
 .poster-cell span { transform:skewX(8deg); font-size:clamp(.65rem,1vw,.82rem); font-weight:850; text-align:center }
 .library { margin-top:46px; padding-bottom:32px }
 .library-head { display:flex; align-items:end; justify-content:space-between; gap:1rem; border-bottom:2px solid var(--ink); padding-bottom:15px; margin-bottom:18px }
@@ -53,20 +55,74 @@ footer { border-top:1px solid var(--rule); padding:18px 0 30px; color:var(--mute
 :focus-visible { outline:2px solid #a32d6b; outline-offset:3px }
 @media(max-width:780px) {
 .wrap{width:calc(100% - 28px)} .hero{grid-template-columns:1fr} .hero-copy{padding:1.4rem}
-.poster{height:clamp(126px,31vw,250px);margin:0 -8px}.poster-cell img{width:85%}
+.poster{height:clamp(126px,31vw,250px);margin:0 -8px}.stage-image{width:85%}
 .workspace{grid-template-columns:1fr;gap:12px}.categories{display:flex;flex-wrap:wrap;gap:.2rem}
 .library{margin-top:29px}.library-head{align-items:start;flex-direction:column;gap:.3rem}
 }
 @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} }
+.stage-controls[hidden] { display:none }
+.showcase { --ink:#242031; --cream:#fff9ed; --rule:#ded2cb; --muted:#5b5260 }
+.showcase body { background:radial-gradient(ellipse at 70% 0%,#ffdfeb,transparent 35rem),var(--cream) }
+.showcase .top { padding-block:.55rem; min-height:74px }
+.showcase .top nav { gap:.3rem }
+.showcase .top nav a { border-radius:999px; padding:.48rem .74rem; white-space:nowrap; transition:background-color .2s,color .2s }
+.showcase .top nav a:hover { background:#f7dce8; text-decoration:none }
+.showcase .top nav [aria-current="page"] { color:white; background:var(--ink) }
+.showcase .hero { grid-template-columns:minmax(240px,.75fr) minmax(0,1.45fr); border:0; border-radius:24px; background:#211b30; color:#fff8ed; min-height:390px; isolation:isolate }
+.showcase .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 1% 0%,#743757 0%,transparent 55%),radial-gradient(ellipse at 95% 90%,#473c73,transparent 65%); animation:stage-light 12s ease-in-out infinite alternate }
+.showcase .hero-copy p { color:#f1dcec; max-width:30ch }
+.showcase .eyebrow { color:#fac4df }
+.showcase h1 { text-wrap:balance }
+.showcase .cta { background:#f9d5e7; color:var(--ink); border-radius:999px; transition:transform .22s,background-color .22s }
+.showcase .cta:hover { transform:translateY(-3px); background:#fff0f6 }
+.showcase .stage { align-content:center; padding:1.2rem clamp(.75rem,2vw,2rem) 1.2rem 0; gap:.85rem }
+.showcase .poster { transform:none; margin:0; gap:clamp(5px,1vw,12px); height:auto }
+.showcase .poster-cell { border-radius:14px; overflow:hidden; padding:0 0 .5rem; align-content:start; color:#242031; box-shadow:0 8px 18px #170e2940; animation:stage-arrive .62s cubic-bezier(.2,.75,.3,1) both; transition:transform .25s }
+.showcase .poster-cell:nth-child(2) { animation-delay:.08s }
+.showcase .poster-cell:nth-child(3) { animation-delay:.16s }
+.showcase .poster-cell:nth-child(4) { animation-delay:.24s }
+.showcase .poster-cell span { transform:none; padding-top:.4rem }
+.showcase .stage-image { position:relative; overflow:hidden; aspect-ratio:1; width:100%; max-width:none; transform:none }
+.showcase .stage-image img { width:100%; height:100%; object-fit:contain }
+.stage-clip { position:absolute; inset:0; opacity:0 }
+.stage-clip.is-visible { opacity:1 }
+.showcase .stage-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .75rem }
+.showcase .stage-controls[hidden] { display:none }
+.stage-cues { display:flex; flex-wrap:wrap; gap:.35rem }
+.stage-controls button { cursor:pointer; border:1px solid #ffffff45; border-radius:999px; padding:.27rem .62rem; color:#fff8ed; background:#ffffff0b; font-size:.79rem; transition:background-color .2s,color .2s }
+.stage-controls button:hover { background:#ffffff30 }
+.stage-controls button[aria-pressed="true"] { background:#f9d5e7; color:var(--ink) }
+.showcase .library { margin-top:clamp(2rem,5vw,4.5rem) }
+.showcase .library-head { border-width:1px }
+.showcase input,.showcase .categories button { border-radius:9px }
+.showcase figure { border-radius:14px; overflow:hidden; transition:transform .2s,box-shadow .2s }
+.showcase figure:hover { transform:translateY(-3px); box-shadow:0 8px 22px #422c4717 }
+@keyframes stage-light { from { opacity:.65 } to { opacity:1 } }
+@keyframes stage-arrive { from { opacity:0; transform:translateY(13px) } to { opacity:1; transform:none } }
+@media (max-width:780px) {
+  .showcase .top { flex-wrap:wrap; gap:.1rem; justify-content:space-between }
+  .showcase .hero { grid-template-columns:1fr }
+  .showcase .stage { padding:0 .85rem 1rem }
+}
+@media (max-width:420px) {
+  .showcase .top nav a { padding-inline:.47rem; font-size:.79rem }
+  .showcase .poster-cell span { font-size:.61rem }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .showcase { scroll-behavior:smooth }
+}
+@media (prefers-reduced-motion:reduce) {
+  .showcase *, .showcase *::before { animation:none !important; transition:none !important }
+}
 </style>
 <header class="top wrap">
 <a class="wordmark" href="#">__BRAND__</a>
-<nav><a href="#gallery">__GALLERY__</a>__RELATED_LINK__ __SOURCE_LINK__</nav>
+<nav aria-label="__NAV_LABEL__">__NAV__</nav>
 </header>
 <main class="wrap">
 <section class="hero">
 <div class="hero-copy"><div class="eyebrow">__SUBTITLE__</div><h1>__TITLE__</h1><p>__TAGLINE__</p><a class="cta" href="#gallery">__BROWSE__ ↓</a></div>
-<div class="poster" aria-hidden="true">__POSTER__</div>
+<div class="stage"><div class="poster" aria-hidden="true">__POSTER__</div>__STAGE_CONTROLS__</div>
 </section>
 <section class="library" id="gallery" aria-labelledby="gallery-heading">
 <div class="library-head"><h2 id="gallery-heading">__GALLERY__</h2><span class="count">__META__</span></div>
@@ -134,4 +190,60 @@ function choose(key,button){
 }
 search.addEventListener('input',render);
 render();
+const stage = document.querySelector('.stage-controls');
+if (stage) {
+  const cues = [...stage.querySelectorAll('[data-cue]')];
+  const pause = stage.querySelector('.stage-pause');
+  let clips = [...document.querySelectorAll('[data-stage-character]')];
+  let current = cues[0];
+  let request = 0;
+  let paused = reduced;
+
+  function updatePause() {
+    pause.textContent = paused ? '播放预览' : '暂停预览';
+  }
+
+  async function play(cue) {
+    const revision = ++request;
+    current = cue;
+    paused = false;
+    updatePause();
+    for (const control of cues) control.setAttribute('aria-pressed', String(control === cue));
+    const next = clips.map(old => {
+      const image = old.cloneNode(false);
+      image.classList.remove('is-visible');
+      image.src = image.dataset.stageCharacter + '-' + cue.dataset.cue + '.gif';
+      return image;
+    });
+    const ready = await Promise.allSettled(next.map(image => image.decode()));
+    if (revision !== request) return;
+    clips = clips.map((old, index) => {
+      if (ready[index].status !== 'fulfilled') return old;
+      const image = next[index];
+      old.after(image);
+      image.classList.add('is-visible');
+      if (reduced) old.remove();
+      else image.animate([{opacity:0}, {opacity:1}], {duration:260, easing:'ease-out'})
+        .finished.then(() => old.remove());
+      return image;
+    });
+  }
+
+  function stop() {
+    ++request;
+    paused = true;
+    updatePause();
+    for (const image of document.querySelectorAll('[data-stage-character]')) {
+      image.classList.remove('is-visible');
+      image.removeAttribute('src');
+    }
+  }
+
+  for (const cue of cues) cue.addEventListener('click', () => play(cue));
+  pause.addEventListener('click', () => paused ? play(current) : stop());
+  stage.hidden = false;
+  current.setAttribute('aria-pressed', 'true');
+  updatePause();
+  if (!paused) play(current);
+}
 </script>
