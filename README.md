@@ -8,16 +8,44 @@
 
 Three open-source Agent Skills for building **rounded chibi GIFs, pixel-art avatar GIFs, and brand banners**. Turn original characters into reaction stickers and bot status animations, or use your own wordmark and palette to build a family of README headers.
 
-## See it in motion
+## The showcase
 
-The **Bocchi the Rock!** showcase has four characters and 100 actions per style, for **800 downloadable GIFs**. Play six scenes on the interactive stage, or search the full gallery by action.
+Four characters, two art styles, and **800 downloadable GIFs**. The *Bocchi the Rock!* collection turns the same cast into rounded stickers and pixel sprites. Pick a scene below to see what each style can do.
 
-| Style | GIF samples | Explore |
+### 01 · Meet the band
+
+| Style | Hitori | Nijika | Ryo | Ikuyo |
+| --- | --- | --- | --- | --- |
+| [Rounded chibi](https://lofisu.github.io/lofibot-design/) | <img src="docs/previews/hitori-startled.gif" alt="Rounded chibi · Hitori" width="128"> | <img src="docs/previews/nijika-working.gif" alt="Rounded chibi · Nijika" width="128"> | <img src="docs/previews/ryo-thinking.gif" alt="Rounded chibi · Ryo" width="128"> | <img src="docs/previews/ikuyo-cheer.gif" alt="Rounded chibi · Ikuyo" width="128"> |
+| [Pixel art](https://lofisu.github.io/lofibot-design/pixel/) | <img src="docs/previews/pixel/hitori-startled.gif" alt="Pixel art · Hitori" width="128"> | <img src="docs/previews/pixel/nijika-working.gif" alt="Pixel art · Nijika" width="128"> | <img src="docs/previews/pixel/ryo-thinking.gif" alt="Pixel art · Ryo" width="128"> | <img src="docs/previews/pixel/ikuyo-cheer.gif" alt="Pixel art · Ikuyo" width="128"> |
+
+### 02 · From rehearsal to encore
+
+[Play the interactive stage](https://lofisu.github.io/lofibot-design/) to switch scenes across all four characters at once.
+
+| First beat | Duet | Chorus | Encore |
+| --- | --- | --- | --- |
+| <img src="https://lofisu.github.io/lofibot-design/hitori-opening.gif" alt="First beat" width="128"> | <img src="https://lofisu.github.io/lofibot-design/nijika-duet.gif" alt="Duet" width="128"> | <img src="https://lofisu.github.io/lofibot-design/ryo-chorus.gif" alt="Chorus" width="128"> | <img src="https://lofisu.github.io/lofibot-design/ikuyo-encore.gif" alt="Encore" width="128"> |
+
+### 03 · Give your bot a face for every state
+
+A miniature task lifecycle for chatbots and agent dashboards. The same character can acknowledge a request, show its progress, flag a snag, and celebrate the result.
+
+| Task received | Working | Blocked | Done |
+| --- | --- | --- | --- |
+| <img src="https://lofisu.github.io/lofibot-design/pixel/hitori-received.gif" alt="Task received" width="128"> | <img src="https://lofisu.github.io/lofibot-design/pixel/hitori-working.gif" alt="Working" width="128"> | <img src="https://lofisu.github.io/lofibot-design/pixel/hitori-blocked.gif" alt="Blocked" width="128"> | <img src="https://lofisu.github.io/lofibot-design/pixel/hitori-done.gif" alt="Done" width="128"> |
+
+### 04 · One mascot, six directions
+
+The same LofiBot identity goes from neon streets to pixel arcades and print-inspired posters. Click a banner to open the full-resolution PNG, or [browse all 20 banners](https://lofisu.github.io/lofibot-design/banners/).
+
+| Action poster | Pixel arcade | Ink comic |
 | --- | --- | --- |
-| Rounded chibi | ![Hitori startled, rounded chibi GIF](docs/previews/hitori-startled.gif) ![Nijika performing, rounded chibi GIF](docs/previews/nijika-working.gif) ![Ryo thinking, rounded chibi GIF](docs/previews/ryo-thinking.gif) ![Ikuyo cheering, rounded chibi GIF](docs/previews/ikuyo-cheer.gif) | [Q-style gallery](https://lofisu.github.io/lofibot-design/) |
-| Pixel art | ![Hitori startled, pixel GIF](docs/previews/pixel/hitori-startled.gif) ![Nijika performing, pixel GIF](docs/previews/pixel/nijika-working.gif) ![Ryo thinking, pixel GIF](docs/previews/pixel/ryo-thinking.gif) ![Ikuyo cheering, pixel GIF](docs/previews/pixel/ikuyo-cheer.gif) | [Pixel gallery](https://lofisu.github.io/lofibot-design/pixel/) |
+| [![Action poster](docs/previews/banners/night-sprint.jpg)](https://lofisu.github.io/lofibot-design/banners/night-sprint.png) | [![Pixel arcade](docs/previews/banners/pixel-signal.jpg)](https://lofisu.github.io/lofibot-design/banners/pixel-signal.png) | [![Ink comic](docs/previews/banners/ink-comic.jpg)](https://lofisu.github.io/lofibot-design/banners/ink-comic.png) |
 
-The [banner gallery](https://lofisu.github.io/lofibot-design/banners/) includes **20 downloadable PNG examples**, from retro consoles to music studios and city nights.
+| Neon city | Risograph | Space pop |
+| --- | --- | --- |
+| [![Neon city](docs/previews/banners/neon-rain.jpg)](https://lofisu.github.io/lofibot-design/banners/neon-rain.png) | [![Risograph](docs/previews/banners/risograph.jpg)](https://lofisu.github.io/lofibot-design/banners/risograph.png) | [![Space pop](docs/previews/banners/cosmic-headphones.jpg)](https://lofisu.github.io/lofibot-design/banners/cosmic-headphones.png) |
 
 ## Three skills, one pack
 

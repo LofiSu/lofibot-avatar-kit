@@ -8,16 +8,44 @@
 
 一套开源 Agent Skills，用来制作 **圆润 Q 版 GIF、像素头像 GIF 和品牌横幅**。可以把自己的角色做成聊天贴纸和 Bot 状态动图，也能用自己的字标和配色，做出一组风格统一的 README 头图。
 
-## 在线看看效果
+## 作品展台
 
-《孤独摇滚！》展台有四位角色，每种风格各 100 种动作，共 **800 张可下载的 GIF**。首屏可以切换六组舞台动作，完整图库支持按动作搜索。
+四位角色、两种画风、**800 张可下载的动图**。《孤独摇滚！》的同一组动作可以做成圆润贴纸，也可以做成像素头像。下面可以直接对比效果。
 
-| 风格 | 动图示例 | 在线展台 |
+### 01 · 认识结束乐队
+
+| 画风 | 后藤一里 | 伊地知虹夏 | 山田凉 | 喜多郁代 |
+| --- | --- | --- | --- | --- |
+| [圆润 Q 版](https://lofisu.github.io/lofibot-design/) | <img src="docs/previews/hitori-startled.gif" alt="圆润 Q 版 · 后藤一里" width="128"> | <img src="docs/previews/nijika-working.gif" alt="圆润 Q 版 · 伊地知虹夏" width="128"> | <img src="docs/previews/ryo-thinking.gif" alt="圆润 Q 版 · 山田凉" width="128"> | <img src="docs/previews/ikuyo-cheer.gif" alt="圆润 Q 版 · 喜多郁代" width="128"> |
+| [像素版](https://lofisu.github.io/lofibot-design/pixel/) | <img src="docs/previews/pixel/hitori-startled.gif" alt="像素版 · 后藤一里" width="128"> | <img src="docs/previews/pixel/nijika-working.gif" alt="像素版 · 伊地知虹夏" width="128"> | <img src="docs/previews/pixel/ryo-thinking.gif" alt="像素版 · 山田凉" width="128"> | <img src="docs/previews/pixel/ikuyo-cheer.gif" alt="像素版 · 喜多郁代" width="128"> |
+
+### 02 · 从排练室到安可
+
+[打开互动舞台](https://lofisu.github.io/lofibot-design/)，让四位角色同步切换演出片段。
+
+| 开场第一拍 | 合奏对拍 | 副歌高点 | 安可返场 |
+| --- | --- | --- | --- |
+| <img src="https://lofisu.github.io/lofibot-design/hitori-opening.gif" alt="开场第一拍" width="128"> | <img src="https://lofisu.github.io/lofibot-design/nijika-duet.gif" alt="合奏对拍" width="128"> | <img src="https://lofisu.github.io/lofibot-design/ryo-chorus.gif" alt="副歌高点" width="128"> | <img src="https://lofisu.github.io/lofibot-design/ikuyo-encore.gif" alt="安可返场" width="128"> |
+
+### 03 · 给 Bot 的每个状态配一个表情
+
+用同一个角色演示一轮任务流转。收到请求时打个招呼，执行时动起来，卡住时提示你，完成时庆祝一下。
+
+| 收到任务 | 正在执行 | 卡住了 | 任务完成 |
+| --- | --- | --- | --- |
+| <img src="https://lofisu.github.io/lofibot-design/pixel/hitori-received.gif" alt="收到任务" width="128"> | <img src="https://lofisu.github.io/lofibot-design/pixel/hitori-working.gif" alt="正在执行" width="128"> | <img src="https://lofisu.github.io/lofibot-design/pixel/hitori-blocked.gif" alt="卡住了" width="128"> | <img src="https://lofisu.github.io/lofibot-design/pixel/hitori-done.gif" alt="任务完成" width="128"> |
+
+### 04 · 同一个吉祥物，六种横幅风格
+
+同一个 LofiBot 吉祥物可以出现在霓虹街头、复古街机或印刷风海报里。点击图片可打开原尺寸 PNG，或[浏览全部 20 张横幅](https://lofisu.github.io/lofibot-design/banners/)。
+
+| 动作海报 | 像素街机 | 墨线漫画 |
 | --- | --- | --- |
-| 圆润 Q 版 | ![Q 版一里受惊](docs/previews/hitori-startled.gif) ![Q 版虹夏演奏](docs/previews/nijika-working.gif) ![Q 版凉思考](docs/previews/ryo-thinking.gif) ![Q 版喜多欢呼](docs/previews/ikuyo-cheer.gif) | [圆润 Q 版](https://lofisu.github.io/lofibot-design/) |
-| 像素版 | ![像素一里受惊](docs/previews/pixel/hitori-startled.gif) ![像素虹夏演奏](docs/previews/pixel/nijika-working.gif) ![像素凉思考](docs/previews/pixel/ryo-thinking.gif) ![像素喜多欢呼](docs/previews/pixel/ikuyo-cheer.gif) | [像素版](https://lofisu.github.io/lofibot-design/pixel/) |
+| [![动作海报](docs/previews/banners/night-sprint.jpg)](https://lofisu.github.io/lofibot-design/banners/night-sprint.png) | [![像素街机](docs/previews/banners/pixel-signal.jpg)](https://lofisu.github.io/lofibot-design/banners/pixel-signal.png) | [![墨线漫画](docs/previews/banners/ink-comic.jpg)](https://lofisu.github.io/lofibot-design/banners/ink-comic.png) |
 
-[横幅展台](https://lofisu.github.io/lofibot-design/banners/)收录了 **20 张可下载的 PNG 示例**，包括复古街机、音乐工作室和城市夜景。
+| 霓虹城市 | 孔版印刷 | 宇宙流行 |
+| --- | --- | --- |
+| [![霓虹城市](docs/previews/banners/neon-rain.jpg)](https://lofisu.github.io/lofibot-design/banners/neon-rain.png) | [![孔版印刷](docs/previews/banners/risograph.jpg)](https://lofisu.github.io/lofibot-design/banners/risograph.png) | [![宇宙流行](docs/previews/banners/cosmic-headphones.jpg)](https://lofisu.github.io/lofibot-design/banners/cosmic-headphones.png) |
 
 ## 一套包，三个 Skill
 
