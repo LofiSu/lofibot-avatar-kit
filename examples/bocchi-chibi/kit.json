@@ -1,5 +1,5 @@
 {
-  "title": "结束乐队 · 动态贴纸",
+  "title": "孤独摇滚！",
   "lang": "zh-CN",
   "size": 256,
   "scale": "smooth",
@@ -2009,7 +2009,7 @@
       ]
     },
     "received": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "收到任务",
       "loop": false,
       "frames": [
@@ -2032,7 +2032,7 @@
       ]
     },
     "queued": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "任务排队",
       "loop": true,
       "frames": [
@@ -2059,7 +2059,7 @@
       ]
     },
     "planning": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "开始拆任务",
       "loop": true,
       "frames": [
@@ -2082,7 +2082,7 @@
       ]
     },
     "working": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "正在执行",
       "loop": true,
       "frames": [
@@ -2105,7 +2105,7 @@
       ]
     },
     "searching": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "正在查找",
       "loop": true,
       "frames": [
@@ -2128,7 +2128,7 @@
       ]
     },
     "checking-result": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "核对结果",
       "loop": false,
       "frames": [
@@ -2151,7 +2151,7 @@
       ]
     },
     "pending": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "等待确认",
       "loop": true,
       "frames": [
@@ -2178,7 +2178,7 @@
       ]
     },
     "attention": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "需要你看一下",
       "loop": false,
       "frames": [
@@ -2201,7 +2201,7 @@
       ]
     },
     "blocked": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "卡住了",
       "loop": false,
       "frames": [
@@ -2224,7 +2224,7 @@
       ]
     },
     "retry": {
-      "category": "Bot 工作",
+      "category": "工作状态",
       "label": "再试一次",
       "loop": false,
       "frames": [
@@ -2251,7 +2251,7 @@
       ]
     },
     "done": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "任务完成",
       "loop": false,
       "frames": [
@@ -2274,7 +2274,7 @@
       ]
     },
     "big-done": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "大成功",
       "loop": false,
       "frames": [
@@ -2305,7 +2305,7 @@
       ]
     },
     "partial": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "部分完成",
       "loop": false,
       "frames": [
@@ -2328,7 +2328,7 @@
       ]
     },
     "failed": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "这次失败了",
       "loop": false,
       "frames": [
@@ -2351,7 +2351,7 @@
       ]
     },
     "cancelled": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "任务已取消",
       "loop": false,
       "frames": [
@@ -2374,7 +2374,7 @@
       ]
     },
     "paused": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "暂停一会儿",
       "loop": true,
       "frames": [
@@ -2393,7 +2393,7 @@
       ]
     },
     "resumed": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "继续工作",
       "loop": false,
       "frames": [
@@ -2416,7 +2416,7 @@
       ]
     },
     "offline": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "离线休息",
       "loop": true,
       "frames": [
@@ -2435,7 +2435,7 @@
       ]
     },
     "back-online": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "我回来了",
       "loop": false,
       "frames": [
@@ -2458,7 +2458,7 @@
       ]
     },
     "all-clear": {
-      "category": "Bot 结果与休息",
+      "category": "结果与休息",
       "label": "一切正常",
       "loop": false,
       "frames": [
@@ -2481,13 +2481,14 @@
       ]
     }
   },
-  "subtitle": "BOCCHI THE ROCK! · KESSOKU BAND",
-  "brand": "LofiBot Avatar Kit",
-  "tagline": "四个人的排练、演出和小表情，做成可以下载的 GIF。",
+  "subtitle": "结束乐队 · 圆润 Q 版",
+  "brand": "孤独摇滚！",
+  "tagline": "后藤一里、伊地知虹夏、山田凉和喜多郁代的动态表情。",
   "source_url": "https://github.com/LofiSu/lofibot-design/tree/main/skills",
-  "credit": "《孤独摇滚！》同人展示 · 角色原作：滨路晶",
+  "credit": "《孤独摇滚！》· 圆润 Q 版动图展台",
   "related_gallery": {
     "href": "pixel/",
     "label": "切换像素版"
-  }
+  },
+  "poster_cutout": true
 }

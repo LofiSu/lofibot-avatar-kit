@@ -4,8 +4,8 @@ LofiBot 的开源设计 Skill 包。安装一包即可使用三个独立的 Skil
 
 | Skill | 用途 | 在线示例 |
 | --- | --- | --- |
-| [`$anime-avatar-gifs`](skills/anime-avatar-gifs/) | 圆润 Q 版贴纸、聊天反应和 Bot 状态 GIF | [圆润 Q 版展台](https://lofisu.github.io/lofibot-design/) |
-| [`$pixel-avatar-gifs`](skills/pixel-avatar-gifs/) | 像素头像、角色动作和演奏 GIF | [像素版展台](https://lofisu.github.io/lofibot-design/pixel/) |
+| [`$anime-avatar-gifs`](skills/anime-avatar-gifs/) | 圆润 Q 版贴纸、聊天反应和 Bot 状态 GIF | [《孤独摇滚！》Q 版展台](https://lofisu.github.io/lofibot-design/) |
+| [`$pixel-avatar-gifs`](skills/pixel-avatar-gifs/) | 像素头像、角色动作和演奏 GIF | [《孤独摇滚！》像素版展台](https://lofisu.github.io/lofibot-design/pixel/) |
 | [`$brand-banner`](skills/brand-banner/) | 任意品牌的横幅、README 头图和风格变体 | [横幅展台](https://lofisu.github.io/lofibot-design/banners/) |
 
 ## LofiBot 横幅示例
@@ -67,8 +67,6 @@ python3 skills/anime-avatar-gifs/scripts/build.py examples/bocchi/kit.json dist/
 
 打开 `dist/index.html` 进入 Q 版，或打开 `dist/pixel/index.html` 进入像素版。两套都构建后可从展台导航直接切换。
 
-## 素材与许可
-
-本示例是滨路晶《孤独摇滚！》的同人展示。贴纸配色和比例参考 [Pixiv 四色乐队插画](https://www.pixiv.net/artworks/119328695)，反应节奏参考 [B 站表情 GIF 合集](https://www.bilibili.com/opus/726412551997358104)。仓库内的生成图集与配置可以离线重建。
+## 许可
 
 Skill、构建器和网站模板使用 [MIT 许可](LICENSE)。原作角色和参考作品的权利归各自权利人。
