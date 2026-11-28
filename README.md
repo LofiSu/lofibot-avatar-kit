@@ -4,17 +4,17 @@ LofiBot 的开源设计 Skill 包。安装一包即可使用三个独立的 Skil
 
 | Skill | 用途 | 在线示例 |
 | --- | --- | --- |
-| [`$anime-avatar-gifs`](skills/anime-avatar-gifs/) | 圆润 Q 版贴纸、聊天反应和 Bot 状态 GIF | [圆润 Q 版展台](https://lofisu.github.io/lofibot-avatar-kit/) |
-| [`$pixel-avatar-gifs`](skills/pixel-avatar-gifs/) | 像素头像、角色动作和演奏 GIF | [像素版展台](https://lofisu.github.io/lofibot-avatar-kit/pixel/) |
-| [`$lofibot-banner`](skills/lofibot-banner/) | LofiBot 品牌横幅、README 头图和风格变体 | [横幅展台](https://lofisu.github.io/lofibot-avatar-kit/banners/) |
+| [`$anime-avatar-gifs`](skills/anime-avatar-gifs/) | 圆润 Q 版贴纸、聊天反应和 Bot 状态 GIF | [圆润 Q 版展台](https://lofisu.github.io/lofibot-design/) |
+| [`$pixel-avatar-gifs`](skills/pixel-avatar-gifs/) | 像素头像、角色动作和演奏 GIF | [像素版展台](https://lofisu.github.io/lofibot-design/pixel/) |
+| [`$brand-banner`](skills/brand-banner/) | 任意品牌的横幅、README 头图和风格变体 | [横幅展台](https://lofisu.github.io/lofibot-design/banners/) |
 
 ## LofiBot 横幅示例
 
-[原版横幅](https://github.com/LofiSu/LofiBot/blob/main/docs/assets/lofibot-banner.png)是品牌参考。三张新图保留钴蓝角色、黄绿色眼睛和 LofiBot 字标。
+[原版横幅](https://github.com/LofiSu/LofiBot/blob/main/docs/assets/lofibot-banner.png)是品牌参考。素材库共有 **20 张**，覆盖城市光影、音乐日常、平面编辑、动作海报和复古像素。以下是三张示例。[查看全部横幅](https://lofisu.github.io/lofibot-design/banners/)
 
 | 夜间疾速 | 音乐工作室 | 像素信号 |
 | --- | --- | --- |
-| ![夜间疾速](skills/lofibot-banner/assets/night-sprint.png) | ![音乐工作室](skills/lofibot-banner/assets/lofi-studio.png) | ![像素信号](skills/lofibot-banner/assets/pixel-signal.png) |
+| ![夜间疾速](examples/banners/assets/night-sprint.png) | ![音乐工作室](examples/banners/assets/lofi-studio.png) | ![像素信号](examples/banners/assets/pixel-signal.png) |
 
 ## 两套《孤独摇滚！》示例
 
@@ -22,7 +22,7 @@ LofiBot 的开源设计 Skill 包。安装一包即可使用三个独立的 Skil
 
 ### 圆润 Q 版贴纸
 
-圆脸、单色线稿和白边贴纸轮廓。[在线演示](https://lofisu.github.io/lofibot-avatar-kit/) · [图集与配置](examples/bocchi-chibi/)
+圆脸、单色线稿和白边贴纸轮廓。[在线演示](https://lofisu.github.io/lofibot-design/) · [图集与配置](examples/bocchi-chibi/)
 
 | 后藤一里 · 吓一跳 | 伊地知虹夏 · 演奏 | 山田凉 · 思考 | 喜多郁代 · 欢呼 |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ LofiBot 的开源设计 Skill 包。安装一包即可使用三个独立的 Skil
 
 ### 像素版
 
-块状像素、有限色板和清晰的游戏头像轮廓。[在线演示](https://lofisu.github.io/lofibot-avatar-kit/pixel/) · [图集与配置](examples/bocchi/)
+块状像素、有限色板和清晰的游戏头像轮廓。[在线演示](https://lofisu.github.io/lofibot-design/pixel/) · [图集与配置](examples/bocchi/)
 
 | 后藤一里 · 吓一跳 | 伊地知虹夏 · 演奏 | 山田凉 · 思考 | 喜多郁代 · 欢呼 |
 | --- | --- | --- | --- |
@@ -41,14 +41,14 @@ LofiBot 的开源设计 Skill 包。安装一包即可使用三个独立的 Skil
 仓库根目录的 [`plugin.json`](plugin.json) 把三个 Skill 声明为同一个可移植 Agent Plugins 包。也可以把 `skills/` 里的三个目录一次性复制到 Codex 项目的 skills 目录：
 
 ```bash
-git clone https://github.com/LofiSu/lofibot-avatar-kit.git
+git clone https://github.com/LofiSu/lofibot-design.git
 mkdir -p /path/to/your/project/.agents/skills
-cp -R lofibot-avatar-kit/skills/. /path/to/your/project/.agents/skills/
+cp -R lofibot-design/skills/. /path/to/your/project/.agents/skills/
 ```
 
 - `$anime-avatar-gifs` 给三个角色做圆润贴纸，包含待机、问候、思考和任务完成。
 - `$pixel-avatar-gifs` 做一套保持像素边缘的乐队头像，每个角色 10 种动作。
-- `$lofibot-banner` 延续现有字标和吉祥物，设计三张不同构图的 README 横幅。
+- `$brand-banner` 用品牌「Orbit Studio」和附件中的字标，做三张不同构图的 3:1 README 横幅。
 
 两个头像 Skill 共用[图集与动作清单格式](skills/anime-avatar-gifs/references/manifest.md)和离线构建器。横幅与新角色图集的绘制需要图像生成工具。
 
