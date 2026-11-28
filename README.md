@@ -1,10 +1,10 @@
 # LofiBot Design
 
-**Give characters motion. Give brands a look to remember.**
+**Your cast. Your world. Roll the opening.**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Live showcase](https://lofisu.github.io/lofibot-design/) · [Star on GitHub](https://github.com/LofiSu/lofibot-design)
 
-[![LofiBot Design banner sample with a cobalt-blue mascot in a music studio](examples/banners/assets/lofi-studio.png)](https://lofisu.github.io/lofibot-design/banners/)
+[![LofiBot Design Night Sprint banner](examples/banners/assets/night-sprint.png)](https://lofisu.github.io/lofibot-design/banners/)
 
 Three open-source Agent Skills for building **rounded chibi GIFs, pixel-art avatar GIFs, and brand banners**. Turn original characters into reaction stickers and bot status animations, or use your own wordmark and palette to build a family of README headers.
 
