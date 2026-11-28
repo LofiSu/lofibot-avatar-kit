@@ -14,6 +14,8 @@ a { color:inherit; text-underline-offset:.23em }
 .top nav { display:flex; gap:1.1rem; align-items:center; font-size:.84rem; font-weight:700 }
 .top nav a { text-decoration:none }
 .top nav a:hover { text-decoration:underline }
+.top nav .related { background:#f9cce1; padding:.3rem .55rem }
+.top nav { flex-wrap:wrap }
 .hero { display:grid; grid-template-columns: .85fr 1.2fr; min-height:336px; align-items:center; overflow:hidden; position:relative; border:1px solid var(--ink); margin-top:26px; background:#fffaf0 }
 .hero-copy { padding:clamp(1.5rem,4vw,3.2rem); position:relative; z-index:1 }
 .hero-copy p { margin:.85rem 0 1.4rem; max-width:27ch; color:var(--muted) }
@@ -58,7 +60,7 @@ footer { border-top:1px solid var(--rule); padding:18px 0 30px; color:var(--mute
 </style>
 <header class="top wrap">
 <a class="wordmark" href="#">__BRAND__</a>
-<nav><a href="#gallery">__GALLERY__</a>__SOURCE_LINK__</nav>
+<nav><a href="#gallery">__GALLERY__</a>__RELATED_LINK__ __SOURCE_LINK__</nav>
 </header>
 <main class="wrap">
 <section class="hero">

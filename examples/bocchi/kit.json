@@ -1,5 +1,5 @@
 {
-  "title": "LofiBot 像素乐队",
+  "title": "结束乐队 · 像素动图",
   "lang": "zh-CN",
   "size": 192,
   "scale": "nearest",
@@ -2476,5 +2476,14 @@
         ]
       ]
     }
+  },
+  "brand": "LofiBot Avatar Kit",
+  "subtitle": "BOCCHI THE ROCK! · KESSOKU BAND",
+  "tagline": "四位成员的像素头像，涵盖排练、舞台、聊天表情和 Bot 状态。",
+  "source_url": "https://github.com/LofiSu/lofibot-avatar-kit/tree/main/anime-avatar-gifs",
+  "credit": "《孤独摇滚！》同人展示 · 角色原作：滨路晶",
+  "related_gallery": {
+    "href": "../",
+    "label": "切换圆润 Q 版"
   }
 }
