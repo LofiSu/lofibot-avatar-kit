@@ -1,6 +1,20 @@
-# LofiBot Avatar Kit
+# LofiBot Design
 
-把动漫角色画成可复用的关键帧，再批量导出头像、聊天表情和 Bot 状态 GIF。仓库包含可安装的 Agent Skill、离线构建器和可部署的动作展台。
+LofiBot 的开源设计 Skill 包。安装一包即可使用三个独立的 Skill。
+
+| Skill | 用途 | 在线示例 |
+| --- | --- | --- |
+| [`$anime-avatar-gifs`](skills/anime-avatar-gifs/) | 圆润 Q 版贴纸、聊天反应和 Bot 状态 GIF | [圆润 Q 版展台](https://lofisu.github.io/lofibot-avatar-kit/) |
+| [`$pixel-avatar-gifs`](skills/pixel-avatar-gifs/) | 像素头像、角色动作和演奏 GIF | [像素版展台](https://lofisu.github.io/lofibot-avatar-kit/pixel/) |
+| [`$lofibot-banner`](skills/lofibot-banner/) | LofiBot 品牌横幅、README 头图和风格变体 | [横幅展台](https://lofisu.github.io/lofibot-avatar-kit/banners/) |
+
+## LofiBot 横幅示例
+
+[原版横幅](https://github.com/LofiSu/LofiBot/blob/main/docs/assets/lofibot-banner.png)是品牌参考。三张新图保留钴蓝角色、黄绿色眼睛和 LofiBot 字标。
+
+| 夜间疾速 | 音乐工作室 | 像素信号 |
+| --- | --- | --- |
+| ![夜间疾速](skills/lofibot-banner/assets/night-sprint.png) | ![音乐工作室](skills/lofibot-banner/assets/lofi-studio.png) | ![像素信号](skills/lofibot-banner/assets/pixel-signal.png) |
 
 ## 两套《孤独摇滚！》示例
 
@@ -22,33 +36,33 @@
 | --- | --- | --- | --- |
 | ![像素一里受惊](docs/previews/pixel/hitori-startled.gif) | ![像素虹夏演奏](docs/previews/pixel/nijika-working.gif) | ![像素凉思考](docs/previews/pixel/ryo-thinking.gif) | ![像素喜多欢呼](docs/previews/pixel/ikuyo-cheer.gif) |
 
-## 安装 Skill
+## 安装整包
 
-从仓库复制 [`anime-avatar-gifs/`](anime-avatar-gifs/) 到 Agent 的 skills 目录。Codex 的项目内安装示例：
+仓库根目录的 [`plugin.json`](plugin.json) 把三个 Skill 声明为同一个可移植 Agent Plugins 包。也可以把 `skills/` 里的三个目录一次性复制到 Codex 项目的 skills 目录：
 
 ```bash
 git clone https://github.com/LofiSu/lofibot-avatar-kit.git
 mkdir -p /path/to/your/project/.agents/skills
-cp -R lofibot-avatar-kit/anime-avatar-gifs /path/to/your/project/.agents/skills/
+cp -R lofibot-avatar-kit/skills/. /path/to/your/project/.agents/skills/
 ```
 
-调用 **`$anime-avatar-gifs`**，给它角色参考、风格和动作清单。例如：
+- `$anime-avatar-gifs` 给三个角色做圆润贴纸，包含待机、问候、思考和任务完成。
+- `$pixel-avatar-gifs` 做一套保持像素边缘的乐队头像，每个角色 10 种动作。
+- `$lofibot-banner` 延续现有字标和吉祥物，设计三张不同构图的 README 横幅。
 
-> 给这三个角色做一套圆润贴纸头像。每人 10 种 GIF，包含待机、打招呼、思考和任务完成。做一个可以切换动作的预览页。
-
-Skill 会规划角色列、关键帧行、动作节奏和输出清单。更换图集和 [JSON 配置](anime-avatar-gifs/references/manifest.md) 即可制作不同角色、人数和画风的套装。
+两个头像 Skill 共用[图集与动作清单格式](skills/anime-avatar-gifs/references/manifest.md)和离线构建器。横幅与新角色图集的绘制需要图像生成工具。
 
 ## 本地重建示例
 
 需要 Python 3.9+ 和 FFmpeg。从克隆的仓库目录运行：
 
 ```bash
-python3 -m pip install -r anime-avatar-gifs/requirements.txt
+python3 -m pip install -r skills/anime-avatar-gifs/requirements.txt
 # 圆润 Q 版
-python3 anime-avatar-gifs/scripts/build.py examples/bocchi-chibi/kit.json dist
+python3 skills/anime-avatar-gifs/scripts/build.py examples/bocchi-chibi/kit.json dist
 
 # 像素版
-python3 anime-avatar-gifs/scripts/build.py examples/bocchi/kit.json dist/pixel
+python3 skills/anime-avatar-gifs/scripts/build.py examples/bocchi/kit.json dist/pixel
 ```
 
 打开 `dist/index.html` 进入 Q 版，或打开 `dist/pixel/index.html` 进入像素版。两套都构建后可从展台导航直接切换。

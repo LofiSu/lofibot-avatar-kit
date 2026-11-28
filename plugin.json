@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lofibot-design",
+  "version": "1.0.0",
+  "description": "LofiBot design skills for chibi GIFs, pixel GIFs, and brand banners."
+}
