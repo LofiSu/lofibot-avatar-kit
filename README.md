@@ -84,3 +84,7 @@ Open `dist/index.html` or `dist/pixel/index.html`. With the included atlases, th
 The skills, builder, and site templates are [MIT licensed](LICENSE). Existing characters and reference artwork belong to their respective rights holders.
 
 If this helps you bring a character or project to life, [give the repo a star](https://github.com/LofiSu/lofibot-design).
+
+## Support the project
+
+If you enjoy LofiBot Design, you can [support LofiSu via WeChat](https://github.com/LofiSu/LofiSu/blob/main/Appreciate.md).

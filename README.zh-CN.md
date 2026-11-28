@@ -84,3 +84,7 @@ python3 skills/anime-avatar-gifs/scripts/build.py examples/bocchi/kit.json dist/
 Skill、构建器和网站模板采用 [MIT 许可](LICENSE)。已有角色与参考作品的权利归各自权利人。
 
 如果这套工具帮你做出了喜欢的角色或品牌素材，欢迎给[仓库点个 Star](https://github.com/LofiSu/lofibot-design)。
+
+## 支持项目
+
+如果你喜欢 LofiBot Design，欢迎[通过微信自愿赞赏支持 LofiSu](https://github.com/LofiSu/LofiSu/blob/main/Appreciate.md)。
